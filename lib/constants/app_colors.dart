@@ -1,0 +1,18 @@
+import 'dart:ui';
+
+class AppColors {
+  AppColors._();
+  static const Color allPrimaryColor = Color(0xFF032262);
+  static const Color appThemeColor = Color(0xFF0461D3);
+  static const Color white = Color(0xffFFFFFF);
+  static const Color c05112A = Color(0xFF05112A);
+  static const Color c0461D3 = Color(0xFF0461D3);
+  static const Color cDDECFF = Color(0xFFDDECFF);
+  static const Color c6C6C6C = Color(0xFF6C6C6C);
+  static const Color c9C9BA6 = Color(0xFF9C9BA6);
+  static const Color cF2EFFD = Color(0xFFF2EFFD);
+  static const Color cF4F5F7 = Color(0xFFF4F5F7);
+  static const Color cFFCACA = Color(0xFFFFCACA);
+  static const Color cE51A1A = Color(0xFFE51A1A);
+
+}
