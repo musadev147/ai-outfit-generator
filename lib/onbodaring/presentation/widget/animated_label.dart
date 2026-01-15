@@ -25,7 +25,6 @@ class _AnimatedPointerLabelState extends State<AnimatedPointerLabel>
   late AnimationController _controller;
   late Animation<double> _lineAnim;
   late Animation<double> _textAnim;
-
   @override
   void initState() {
     super.initState();
