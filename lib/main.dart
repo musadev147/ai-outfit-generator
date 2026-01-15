@@ -1,4 +1,5 @@
 import 'package:auto_animated/auto_animated.dart';
+import 'package:bal2de_app/onbodaring/presentation/onbodaring_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -78,7 +79,7 @@ class UtillScreenMobile extends StatelessWidget {
 
           /// after routing it is open.
           // onGenerateRoute: RouteGenerator.generateRoute,
-          home: HomeScreen(),
+          home: OnboardingScreenOne(),
         );
       },
     );
