@@ -15,13 +15,7 @@ final class WelcomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            //  SizedBox(
-            //         //height: SizeConfig.height(5),
-            //         child: SvgPicture.asset(
-            //           Assets.icons.logoIcon,
-            //           fit: BoxFit.fill,
-            //         ),
-            //       ),
+         
           ],
         ),
       ),
