@@ -2,11 +2,11 @@ class AssetsIcons {
   AssetsIcons._();
 
   // SVG ASSETS
-  static String emailIcon = 'assets/icons/emailIcon.png';
+  static String emailIcon = 'assets/icons/email.png';
   static String showPasswordIcon = 'assets/icons/showPasswordIcon.png';
   static String hidePasswordIcon = 'assets/icons/hidePasswordIcon.png';
-  static String lockIcon = 'assets/icons/lockIcon.png';
-  static String googleIcon = 'assets/icons/googleIcon.png';
+  static String lockIcon = 'assets/icons/lock.png';
+  static String googleIcon = 'assets/icons/google.png';
   static String appleIcon = 'assets/icons/appleIcon.png';
   static String userIcon = 'assets/icons/userIcon.png';
   static String notification = 'assets/icons/notification.png';
@@ -36,14 +36,16 @@ class AssetsIcons {
   static String delete = 'assets/icons/delete.png';
   static String manageProfile = 'assets/icons/manageProfile.png';
   static String changePassword = 'assets/icons/changePassword.png';
-  static String global = 'assets/icons/global.png';
+  static String instragramIcon = 'assets/icons/instragram.png';
   static String amazonIcon = 'assets/icons/amazonIcon.png';
   static String apple = 'assets/icons/apple.png';
-  static String playConsoleIcon = 'assets/icons/playConsoleIcon.png';
+  static String tiktokIcon = 'assets/icons/tiktok.png';
   static String downloadIcon = 'assets/icons/downloadIcon.png';
   static String phoneIcon = 'assets/icons/phoneIcon.png';
   static String emailIcon1 = 'assets/icons/emailIcon1.png';
   static String timeZone = 'assets/icons/timeZone.png';
+  static String profileIcons = 'assets/icons/profile.png';
+  static String leftIcons = 'assets/icons/lisft.png';
 
 
 }

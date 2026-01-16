@@ -24,4 +24,6 @@ class AssetsImages {
   static String dressimage2 = 'assets/images/tops.jpg';
   static String dressimage3 = 'assets/images/dress2.webp';
   static String onboardingImage3 = 'assets/images/onbodaringfull3.png';
+  static String backgroundImage = 'assets/images/background.png';
+  static String HomeScreenImage = 'assets/images/Home Screen.png';
 }

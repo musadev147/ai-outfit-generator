@@ -18,7 +18,7 @@ class OnboardingScreenTwo extends StatefulWidget {
 }
 
 class _OnboardingScreenTwoState extends State<OnboardingScreenTwo> {
-  final PageController _pageController =PageController(viewportFraction: 0.32);
+  final PageController _pageController =PageController(viewportFraction: 0.30);
 
   int currentIndex = 1;
 
@@ -42,17 +42,13 @@ class _OnboardingScreenTwoState extends State<OnboardingScreenTwo> {
             ),
           ),
 
-          Positioned.fill(
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 30.w,
-                vertical: 250.h, // 🔽 90 → 60
-              ),
-              child: const CameraOverlay(),
-            ),
+          Positioned(
+            top: 140.h,
+            left: 30.w,
+            right: 30.w,
+            bottom: 220.h,
+            child: const CameraOverlay(),
           ),
-
-
           SafeArea(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
@@ -71,7 +67,7 @@ class _OnboardingScreenTwoState extends State<OnboardingScreenTwo> {
               children: [
                  Spacer(),
                 SizedBox(
-                  height: 100.h,
+                  height: 150.h,
                   child: OutfitCarousel(),
                 ),
                 UIHelper.verticalSpace(24.h),

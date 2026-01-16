@@ -29,6 +29,46 @@ class TextFontStyle {
   );
 
   static var textStyle16PoppinsColorColorLight;
+
+  static final textStyle7PoppinsUrbanistB5B5B5 = TextStyle(
+    color: Colors.white,
+    fontSize: 24.sp,
+    fontFamily: 'Urbanist',
+    fontWeight: FontWeight.w500,
+    height: 1.64,
+  );
+
+  static final textStyle14Poppins5000c6B6B6B = TextStyle(
+    color: const Color(0xFF8E0CF5),
+    fontSize: 14.sp,
+    fontFamily: 'Urbanist',
+    fontWeight: FontWeight.w500,
+    height: 1.64,
+  );
+
+  static final textStyle10Urbanist4000c000000 = TextStyle(
+    color: Colors.black,
+    fontSize: 10.sp,
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w400,
+  );
+
+  static final textStyle11Roboto4000cFF8717 = TextStyle(
+    color: const Color(0xFFBCBCBC),
+    fontSize: 14.sp,
+    fontFamily: 'Roboto',
+    fontWeight: FontWeight.w400,
+    height: 1.64,
+  );
+
+  static final textStyle12Poppins400cFFFFFF = TextStyle(
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w700,
+    color: Colors.white,
+    fontSize: 12.h,
+    height: 1.50,
+  );
+
 }
 
 

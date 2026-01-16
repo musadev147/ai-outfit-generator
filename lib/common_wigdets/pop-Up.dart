@@ -1,0 +1,106 @@
+import 'package:bal2de_app/helpers/ui_helpers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../constants/app_colors.dart';
+import '../../../constants/text_font_style.dart';
+
+Future<void> showCleanConfirmDialog(
+    BuildContext context, {
+      required VoidCallback onYes,
+      VoidCallback? onNo,
+    }) {
+  return showDialog(
+    context: context,
+    barrierColor: Colors.black.withOpacity(0.6),
+    builder: (context) {
+      return Center(
+        child: Container(
+          width: 320.w,
+          padding: EdgeInsets.symmetric(vertical: 30.h, horizontal: 24.w),
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.85),
+            borderRadius: BorderRadius.circular(24.r),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Click To Clean?',
+                style: TextFontStyle.textStyle18PoppinsW500.copyWith(
+                  color: Colors.white,
+                  fontSize: 18.sp,
+                ),
+              ),
+
+              UIHelper.verticalSpace(28.h),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                        if (onNo != null) onNo();
+                      },
+                      child: Container(
+                        height: 50.h,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade800,
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          'No',
+                          style: TextFontStyle.textStyle18PoppinsW500.copyWith(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  UIHelper.horizontalSpace(16.w),
+
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                        onYes();
+                      },
+                      child: Container(
+                        height: 50.h,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16.r),
+                          gradient: LinearGradient(
+                            colors: [
+                              AppColors.c8E0CF5,
+                              AppColors.cDDECFF,
+                            ],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.c8E0CF5.withOpacity(0.8),
+                              blurRadius: 20,
+                              spreadRadius: 2,
+                            ),
+                          ],
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          'Yes',
+                          style: TextFontStyle.textStyle18PoppinsW500.copyWith(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
