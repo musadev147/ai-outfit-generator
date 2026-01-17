@@ -16,15 +16,6 @@ class CameraOverlay extends StatelessWidget {
 
         _corner(bottom: 0, right: 0, rotate: 180),
 
-        Align(
-          alignment: Alignment.center,
-          child: SizedBox(
-            height: double.infinity,
-            child: CustomPaint(
-              painter: _DashedLinePainter(),
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -59,7 +50,7 @@ class _CornerPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
       ..color = Colors.white
-      ..strokeWidth = 2
+      ..strokeWidth = 4
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
@@ -69,31 +60,6 @@ class _CornerPainter extends CustomPainter {
       ..lineTo(size.width, 0);
 
     canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-class _DashedLinePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    const dashHeight = 6;
-    const dashSpace = 6;
-
-    final paint = Paint()
-      ..color = Colors.blueAccent
-      ..strokeWidth = 1.2;
-
-    double startY = 0;
-
-    while (startY < size.height) {
-      canvas.drawLine(
-        Offset(size.width / 2, startY),
-        Offset(size.width / 2, startY + dashHeight),
-        paint,
-      );
-      startY += dashHeight + dashSpace;
-    }
   }
 
   @override

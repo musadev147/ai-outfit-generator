@@ -1,7 +1,11 @@
+import 'package:bal2de_app/common_wigdets/customButton.dart';
 import 'package:bal2de_app/constants/app_assets/assets_image.dart';
+import 'package:bal2de_app/helpers/ui_helpers.dart';
 import 'package:bal2de_app/onbodaring/presentation/widget/animated_label.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import '../../../features/auth/login/presentation/login_screen.dart';
 
 class OnboardingScreenThree extends StatelessWidget {
   const OnboardingScreenThree({super.key});
@@ -49,9 +53,11 @@ class OnboardingScreenThree extends StatelessWidget {
                 const Spacer(),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: _gradientButton(),
+                  child: customButton(text: "Get Started", onTap: (){
+                    Get.to(()=>LoginScreen());
+                  }),
                 ),
-                SizedBox(height: 24.h),
+                UIHelper.verticalSpace(24.h),
               ],
             ),
           ),
@@ -60,33 +66,4 @@ class OnboardingScreenThree extends StatelessWidget {
     );
   }
 
-  Widget _gradientButton() {
-    return Container(
-      height: 52.h,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.r),
-        gradient: const LinearGradient(
-          colors: [
-            Color(0xFFB84DFF),
-            Color(0xFF8A00E5),
-          ],
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x569400E5),
-            blurRadius: 80,
-          ),
-        ],
-      ),
-      child: const Text(
-        "Get Started",
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 18,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    );
-  }
 }

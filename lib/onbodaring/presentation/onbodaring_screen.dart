@@ -8,14 +8,49 @@ import 'package:get/get.dart';
 import '../../common_wigdets/skip_button.dart';
 import '../../constants/app_colors.dart';
 
-class OnboardingScreenOne extends StatelessWidget {
+class OnboardingScreenOne extends StatefulWidget {
   const OnboardingScreenOne({super.key});
+
+  @override
+  State<OnboardingScreenOne> createState() => _OnboardingScreenOneState();
+}
+
+class _OnboardingScreenOneState extends State<OnboardingScreenOne>
+    with SingleTickerProviderStateMixin {
+
+  late AnimationController _controller;
+  late Animation<double> _hoverAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    )..repeat(reverse: true);
+
+    _hoverAnimation = Tween<double>(
+      begin: -40.h,
+      end: -60.h,
+    ).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
+
+          /// Background Gradient
           Positioned.fill(
             child: Container(
               decoration: const BoxDecoration(
@@ -31,30 +66,37 @@ class OnboardingScreenOne extends StatelessWidget {
             ),
           ),
 
+          /// Hover Image
           Positioned.fill(
-            child: Transform.translate(
-              offset: Offset(0, -50.h),
+            child: AnimatedBuilder(
+              animation: _hoverAnimation,
+              builder: (context, child) {
+                return Transform.translate(
+                  offset: Offset(0, _hoverAnimation.value),
+                  child: child,
+                );
+              },
               child: Image.asset(
                 AssetsImages.onbodaring4,
+                fit: BoxFit.contain,
               ),
             ),
           ),
 
-
+          /// Skip Button
           SafeArea(
             child: Align(
               alignment: Alignment.topRight,
               child: Padding(
                 padding: EdgeInsets.only(right: 20.w, top: 10.h),
                 child: SkipButton(
-                  onTap: () {
-                    // skip onboarding
-                  },
+                  onTap: () {},
                 ),
               ),
             ),
           ),
 
+          /// Bottom Content
           SafeArea(
             child: Column(
               children: [
@@ -76,10 +118,11 @@ class OnboardingScreenOne extends StatelessWidget {
                   child: customButton(
                     text: 'Next',
                     onTap: () {
-                      Get.to(()=>OnboardingScreenTwo());
+                      Get.to(() => OnboardingScreenTwo());
                     },
                   ),
                 ),
+
                 UIHelper.verticalSpace(40.h),
               ],
             ),
