@@ -1,10 +1,10 @@
 import 'package:bal2de_app/common_wigdets/customButton.dart';
 import 'package:bal2de_app/constants/app_assets/assets_image.dart';
+import 'package:bal2de_app/helpers/ui_helpers.dart';
 import 'package:bal2de_app/onbodaring/presentation/widget/animated_label.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
 import '../../../features/auth/login/presentation/login_screen.dart';
 
 class OnboardingScreenThree extends StatelessWidget {
@@ -57,7 +57,7 @@ class OnboardingScreenThree extends StatelessWidget {
                     Get.to(()=>LoginScreen());
                   }),
                 ),
-                SizedBox(height: 24.h),
+                UIHelper.verticalSpace(24.h),
               ],
             ),
           ),

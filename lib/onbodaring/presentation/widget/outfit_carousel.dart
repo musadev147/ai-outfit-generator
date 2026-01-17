@@ -19,7 +19,7 @@ class _OutfitCarouselState extends State<OutfitCarousel> {
     return CarouselSlider.builder(
       itemCount: outfitImages.length,
       options: CarouselOptions(
-        height: 50.h,
+        height: 100.h,
         viewportFraction: 0.15,
         enlargeCenterPage: true,
         enableInfiniteScroll: false,

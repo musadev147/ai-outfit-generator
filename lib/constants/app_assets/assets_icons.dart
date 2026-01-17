@@ -46,6 +46,14 @@ class AssetsIcons {
   static String timeZone = 'assets/icons/timeZone.png';
   static String profileIcons = 'assets/icons/profile.png';
   static String leftIcons = 'assets/icons/lisft.png';
+  static String calenderIcons = 'assets/icons/calender.png';
+  static String dropIcons = 'assets/icons/drop.png';
+  static String heightIcons = 'assets/icons/height.png';
+  static String locationIcons = 'assets/icons/location.png';
+  static String appbarIcons = 'assets/icons/letsback.png';
+  static String closeIcons = 'assets/icons/close.png';
+  static String cameraIcons = 'assets/icons/camera.png';
+
 
 
 }

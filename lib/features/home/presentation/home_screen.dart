@@ -5,7 +5,9 @@ import '../../../common_wigdets/home-background.dart';
 import '../../../constants/app_colors.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../information/presentation/information_screen.dart';
 import 'camera_screen.dart';
+import 'package:get/get.dart';
 
 
 class HomeScreen extends StatelessWidget {
@@ -45,7 +47,9 @@ class HomeScreen extends StatelessWidget {
                         _homeCard(
                           icon: Icons.insert_drive_file_outlined,
                           isActive: false,
-                          onTap: () {},
+                          onTap: () {
+                            Get.to(()=>TakeSomeInformationScreen());
+                          },
                         ),
                       ],
                   ),

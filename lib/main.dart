@@ -62,6 +62,7 @@ class UtillScreenMobile extends StatelessWidget {
       builder: (_, child) {
         return GetMaterialApp(
           showPerformanceOverlay: false,
+
           theme: ThemeData(
             appBarTheme: const AppBarTheme(
               elevation: 0,
@@ -76,6 +77,7 @@ class UtillScreenMobile extends StatelessWidget {
             return MediaQuery(data: MediaQuery.of(context), child: widget!);
           },
           navigatorKey: NavigationService.navigatorKey,
+
 
           /// after routing it is open.
           // onGenerateRoute: RouteGenerator.generateRoute,

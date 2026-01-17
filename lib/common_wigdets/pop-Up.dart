@@ -27,8 +27,9 @@ Future<void> showCleanConfirmDialog(
               Text(
                 'Click To Clean?',
                 style: TextFontStyle.textStyle18PoppinsW500.copyWith(
-                  color: Colors.white,
-                  fontSize: 18.sp,
+                  color: AppColors.cFFFFFF,
+                  decoration: TextDecoration.none,
+                  fontSize: 20.sp,
                 ),
               ),
 
@@ -52,7 +53,10 @@ Future<void> showCleanConfirmDialog(
                         child: Text(
                           'No',
                           style: TextFontStyle.textStyle18PoppinsW500.copyWith(
+                            fontSize: 14.sp,
                             color: Colors.white,
+                            decoration: TextDecoration.none,
+
                           ),
                         ),
                       ),
@@ -90,6 +94,8 @@ Future<void> showCleanConfirmDialog(
                           'Yes',
                           style: TextFontStyle.textStyle18PoppinsW500.copyWith(
                             color: Colors.white,
+                            decoration: TextDecoration.none,
+
                           ),
                         ),
                       ),
