@@ -19,8 +19,6 @@ class TakeSomeInformationScreen extends StatefulWidget {
 }
 
 class _TakeSomeInformationScreenState extends State<TakeSomeInformationScreen> {
-  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-
   String? shoeSize;
   String? eventCategory;
 
@@ -39,63 +37,88 @@ class _TakeSomeInformationScreenState extends State<TakeSomeInformationScreen> {
     'Wedding Event',
   ];
 
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: SingleChildScrollView(   // <-- make scrollable
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               header(),
               UIHelper.verticalSpace(24.h),
+
+              /// Two fields side by side
+              Row(
+                children: [
+                  Expanded(
+                    child: inputField(
+                      hint: 'Nom',
+                      keyboardType: TextInputType.number,
+                    ),
+                  ),
+                  UIHelper.horizontalSpace(12.w),
+                  Expanded(
+                    child: inputField(
+                      hint: 'Prénom',
+                      keyboardType: TextInputType.number,
+                    ),
+                  ),
+                ],
+              ),
+              UIHelper.verticalSpace(12.h),
               inputField(
-                hint: 'Date of birth',
+                hint: 'Weight',
                 icon: AssetsIcons.calenderIcons,
                 keyboardType: TextInputType.number,
               ),
+              UIHelper.verticalSpace(12.h),
               inputField(
-                hint: 'Height',
+                hint: 'Bust / Chest',
                 icon: AssetsIcons.heightIcons,
                 keyboardType: TextInputType.number,
               ),
-            dropdownField(
-              hint: 'Shoe size',
-              items: ['38', '39', '40', '41', '42'],
-              value: shoeSize,
-              onChanged: (v) {
-                setState(() {
-                  shoeSize = v;
-                });
-              }, context: context,
-            ),
-
-          dropdownField(
-            context: context,
-            hint: 'Event Categories',
-            items: eventCategories,
-            value: eventCategory,
-            onChanged: (v) {
-              setState(() {
-                eventCategory = v;
-              });
-            },
-          ),
-              // dropdownField('Event Categories'),
+              UIHelper.verticalSpace(12.h),
+              dropdownField(
+                hint: 'Shoe size',
+                items: ['38', '39', '40', '41', '42'],
+                value: shoeSize,
+                onChanged: (v) {
+                  setState(() {
+                    shoeSize = v;
+                  });
+                },
+                context: context,
+              ),
+              UIHelper.verticalSpace(12.h),
+              dropdownField(
+                hint: 'Event Categories',
+                items: eventCategories,
+                value: eventCategory,
+                onChanged: (v) {
+                  setState(() {
+                    eventCategory = v;
+                  });
+                },
+                context: context,
+              ),
+              UIHelper.verticalSpace(12.h),
               inputField(
                 hint: 'Location',
                 icon: AssetsIcons.locationIcons,
-                keyboardType: TextInputType.number,
+                keyboardType: TextInputType.text,
               ),
-              descriptionField(),
-              const Spacer(),
-              customButton(text: "Proceed", onTap: (){
-                Get.to(()=>OutfitPreviewScreen());
-              }),
+              UIHelper.verticalSpace(12.h),
+              inputDescription(),
+              UIHelper.verticalSpace(20.h),
+              customButton(
+                text: "Proceed",
+                onTap: () {
+                  Get.to(() => OutfitPreviewScreen());
+                },
+              ),
               UIHelper.verticalSpace(30.h),
             ],
           ),

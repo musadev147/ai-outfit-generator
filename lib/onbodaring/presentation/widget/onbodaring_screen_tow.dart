@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'camera_overlay.dart';
-import 'outfit_carousel.dart';
+import 'outfit_all.dart';
+import 'outfit_carasole.dart';
 
 class OnboardingScreenTwo extends StatefulWidget {
 

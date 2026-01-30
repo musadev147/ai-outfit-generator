@@ -1,23 +1,25 @@
+import 'dart:io';
 import 'package:bal2de_app/constants/app_assets/assets_icons.dart';
 import 'package:bal2de_app/constants/app_assets/assets_image.dart';
 import 'package:bal2de_app/constants/app_colors.dart';
+import 'package:bal2de_app/features/home/presentation/camera_screen.dart';
+import 'package:bal2de_app/features/home/presentation/home_screen.dart';
 import 'package:bal2de_app/features/product_details/presentation/product_details_screen.dart';
 import 'package:bal2de_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../constants/text_font_style.dart';
-import '../../../onbodaring/presentation/widget/outfit_carousel.dart';
+import '../../../onbodaring/presentation/widget/outfit_all.dart';
 class OutfitPreviewScreen extends StatefulWidget {
   const OutfitPreviewScreen({super.key});
-
   @override
   State<OutfitPreviewScreen> createState() => _OutfitPreviewScreenState();
 }
 
 class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
   String selectedOutfit = 'assets/outfits/denim1.png';
-
   final List<String> outfitImages = [
     'assets/outfits/denim1.png',
     'assets/outfits/denim2.png',
@@ -25,6 +27,34 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
     'assets/outfits/denim4.png',
     'assets/outfits/denim5.png',
   ];
+
+  int selectedIndex = 1;
+
+  final List<String> outfitNames = [
+    'Denim Pants',
+    'Casual Denim',
+    'Slim Fit Denim',
+    'Classic Jeans',
+    'Street Denim',
+  ];
+
+
+
+  final ImagePicker _picker = ImagePicker();
+  File? selectedImage;
+
+  Future<void> pickImageFromGallery() async {
+    final XFile? image = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
+
+    if (image != null) {
+      selectedImage = File(image.path);
+      debugPrint('Selected image path: ${image.path}');
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +72,9 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
           Positioned(
             top: 50.h,
             left: 16.w,
-            child: _circleButton(AssetsIcons.closeIcons),
+            child: _circleButton(AssetsIcons.closeIcons,(){
+              Get.to(()=>HomeScreen());
+            }),
           ),
           Positioned(
             top: 50.h,
@@ -53,49 +85,67 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
           Positioned(
             right: 16.w,
             top: 0.45.sh,
-            child: _circleButton(AssetsIcons.cameraIcons),
+            child: _circleButton(
+              AssetsIcons.cameraIcons,
+                    (){
+                Get.to(()=>CameraScreen());
+                    }
+            ),
           ),
-
           Positioned(
             bottom: 200.h,
             right: 16.w,
             child: _outfitLabel(),
           ),
-
           Positioned(
             bottom: 58.h,
             left: 0,
             right: 0,
-            child: OutfitCarousel(),
+            child: OutfitAll(
+              onChanged: (index) {
+                setState(() {
+                  selectedIndex = index;
+                });
+              },
+            ),
           ),
+
         ],
       ),
     );
   }
 
-
-  Widget _circleButton(String icon) {
-    return Container(
-      padding: EdgeInsets.all(8.w),
-      width: 42.w,
-      height: 42.w,
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.10),
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: Color(0x7F404040),
-          width: 1,
+  Widget _circleButton(String icon, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(8.w),
+        width: 42.w,
+        height: 42.w,
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.10),
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: const Color(0x7F404040),
+            width: 1,
+          ),
+        ),
+        child: Image.asset(
+          icon,
+          color: Colors.white,
+          height: 15.h,
         ),
       ),
-
-      child: Image.asset(icon, color: Colors.white,height: 15.h,),
     );
   }
+
 
   Widget _albumButton({required VoidCallback onTap}) {
     return InkWell(
       borderRadius: BorderRadius.circular(20.r),
-      onTap: onTap,
+      onTap: () async {
+        await pickImageFromGallery();
+      },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         decoration: BoxDecoration(
@@ -105,12 +155,13 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
           borderRadius: BorderRadius.circular(20.r),
         ),
         child: const Text(
-          'Album',
+          'Closet',
           style: TextStyle(color: Colors.white),
         ),
       ),
     );
   }
+
 
 
   Widget _outfitLabel() {
@@ -120,7 +171,7 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
         color: Colors.white.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(8.r),
         border: Border.all(
-          color: Color(0x7F404040),
+          color: const Color(0x7F404040),
           width: 1,
         ),
         boxShadow: [
@@ -132,17 +183,22 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
       ),
       child: Row(
         children: [
-           Text(
-            'Denim Pants',
+          Text(
+            outfitNames[selectedIndex],
             style: TextFontStyle.textStyle7PoppinsUrbanistB5B5B5.copyWith(
-                fontSize: 14.sp,
-                color: Colors.white),
+              fontSize: 14.sp,
+              color: Colors.white,
+            ),
           ),
-           UIHelper.horizontalSpace(5.w),
-           Image.asset(AssetsIcons.dropIcons,
-              color: AppColors.cFFFFFF, height: 18),
+          UIHelper.horizontalSpace(5.w),
+          Image.asset(
+            AssetsIcons.dropIcons,
+            color: AppColors.cFFFFFF,
+            height: 18,
+          ),
         ],
       ),
     );
   }
+
 }
