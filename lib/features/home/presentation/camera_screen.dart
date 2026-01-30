@@ -17,7 +17,6 @@ class CameraScreen extends StatelessWidget {
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          /// Fake Camera Preview (replace later with real camera)
           Positioned.fill(
             child: Image.asset(
               AssetsImages.onbodaring1, // temporary image
@@ -146,7 +145,7 @@ class CameraScreen extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          'Click',
+          'Curate',
           style: TextFontStyle.textStyle11Roboto4000cFF8717.copyWith(
             color: Colors.white,
           ),

@@ -1,11 +1,12 @@
 import 'package:bal2de_app/constants/app_assets/assets_icons.dart';
 import 'package:bal2de_app/constants/app_assets/assets_image.dart';
 import 'package:bal2de_app/helpers/ui_helpers.dart';
-import 'package:bal2de_app/onbodaring/presentation/widget/outfit_carousel.dart';
+import 'package:bal2de_app/onbodaring/presentation/widget/outfit_all.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:get/get.dart';
 import '../../../constants/text_font_style.dart';
+import '../../../onbodaring/presentation/widget/outfit_carasole.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   const ProductDetailsScreen({super.key});
@@ -182,15 +183,18 @@ class ProductDetailsScreen extends StatelessWidget {
 
 
   Widget _iconButton(String icon) {
-    return Container(
-      padding: EdgeInsets.all(8),
-      width: 40.w,
-      height: 40.w,
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(12.r),
+    return InkWell(
+      onTap: Get.back,
+      child: Container(
+        padding: EdgeInsets.all(8),
+        width: 40.w,
+        height: 40.w,
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.10),
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Image.asset(icon, color: Colors.white,height: 20.h,),
       ),
-      child: Image.asset(icon, color: Colors.white,height: 20.h,),
     );
   }
 

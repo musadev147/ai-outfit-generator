@@ -1,6 +1,8 @@
+import 'package:bal2de_app/features/product_details/presentation/product_details_screen.dart';
 import 'package:bal2de_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import '../../../constants/app_colors.dart';
 import '../../../constants/text_font_style.dart';
 
@@ -25,7 +27,7 @@ Future<void> showCleanConfirmDialog(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Click To Clean?',
+                'Keep here like this?',
                 style: TextFontStyle.textStyle18PoppinsW500.copyWith(
                   color: AppColors.cFFFFFF,
                   decoration: TextDecoration.none,
@@ -68,8 +70,7 @@ Future<void> showCleanConfirmDialog(
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
-                        Navigator.pop(context);
-                        onYes();
+                        Get.to(()=>ProductDetailsScreen());
                       },
                       child: Container(
                         height: 50.h,

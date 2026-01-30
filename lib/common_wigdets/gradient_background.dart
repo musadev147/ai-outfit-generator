@@ -16,7 +16,6 @@ class CommonBackground extends StatelessWidget {
     return SizedBox.expand(
       child: Stack(
         children: [
-          /// 🔹 Background Image
           Positioned.fill(
             child: Image.asset(
               AssetsImages.backgroundImage,
@@ -24,15 +23,12 @@ class CommonBackground extends StatelessWidget {
             ),
           ),
 
-          /// 🔹 Optional Dark Overlay
           if (enableOverlay)
             Positioned.fill(
               child: Container(
                 color: Colors.black.withOpacity(0.15),
               ),
             ),
-
-          /// 🔹 Screen Content
           Positioned.fill(
             child: child,
           ),

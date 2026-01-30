@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 Widget inputField({
   required String hint,
-  required String icon,
+   String? icon,
   TextEditingController? controller,
   TextInputType keyboardType = TextInputType.text,
   bool readOnly = false,
@@ -37,13 +37,14 @@ Widget inputField({
                 color: Colors.white.withOpacity(0.6),
                 fontSize: 14.sp,
               ),
-              border: InputBorder.none, // 🔥 underline remove
+              border: InputBorder.none,
               isDense: true,
             ),
           ),
         ),
-        Image.asset(
-          icon,
+        if (icon != null)
+          Image.asset(
+          icon!,
           color: Colors.white.withOpacity(0.5),
           height: 18.h,
         ),

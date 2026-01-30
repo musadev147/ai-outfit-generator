@@ -22,14 +22,12 @@ class HomeBackground extends StatelessWidget {
               fit: BoxFit.cover,
             ),
           ),
-
           if (enableOverlay)
             Positioned.fill(
               child: Container(
                 color: Colors.black.withOpacity(0.15),
               ),
             ),
-
           Positioned.fill(
             child: child,
           ),
