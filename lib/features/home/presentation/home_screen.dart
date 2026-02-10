@@ -74,7 +74,7 @@ class HomeScreen extends StatelessWidget {
         height: 100.w,
         decoration: ShapeDecoration(
           color: isActive
-              ? AppColors.c8E0CF5
+              ? AppColors.c8BC24C
               : Colors.white.withValues(alpha: 0.08),
           shape: RoundedRectangleBorder(
             side: BorderSide(
@@ -88,7 +88,7 @@ class HomeScreen extends StatelessWidget {
           shadows: isActive
               ? [
             BoxShadow(
-              color: AppColors.c8E0CF5.withOpacity(0.8),
+              color: AppColors.c8BC24C.withOpacity(0.8),
               blurRadius: 30,
               spreadRadius: 4,
             ),

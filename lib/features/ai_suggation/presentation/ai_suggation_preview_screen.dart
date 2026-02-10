@@ -11,7 +11,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../constants/text_font_style.dart';
-import '../../../onbodaring/presentation/widget/outfit_all.dart';
+import 'path/to/outfit_all.dart';
+
+
 class OutfitPreviewScreen extends StatefulWidget {
   const OutfitPreviewScreen({super.key});
   @override
@@ -150,13 +152,13 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [AppColors.c8E0CF5, AppColors.c8E0CF5],
+            colors: [AppColors.c8BC24C, AppColors.c8BC24C],
           ),
           borderRadius: BorderRadius.circular(20.r),
         ),
         child: const Text(
           'Closet',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color: Colors.black),
         ),
       ),
     );

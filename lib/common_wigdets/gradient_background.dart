@@ -18,7 +18,7 @@ class CommonBackground extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              AssetsImages.backgroundImage,
+              AssetsImages.logInImage,
               fit: BoxFit.cover,
             ),
           ),

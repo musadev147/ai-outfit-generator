@@ -58,7 +58,7 @@ class _OnboardingScreenOneState extends State<OnboardingScreenOne>
                   center: Alignment(0, -0.1),
                   radius: 0.9,
                   colors: [
-                    Color(0xAA6A00FF),
+                    Color(0xFF8BC24C),
                     Colors.black,
                   ],
                 ),

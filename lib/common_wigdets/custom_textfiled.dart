@@ -106,7 +106,7 @@ class _CommonTextFormFieldState extends State<CommonTextFormField> {
               horizontal: 16.w,
             ),
             hintText: widget.hintText,
-            fillColor: AppColors.c1F1731,
+            fillColor: AppColors.c0C1600,
             filled: true,
             hintStyle: TextFontStyle.textStyle18PoppinsW500.copyWith(
               color: Colors.white.withValues(alpha: 0.40),

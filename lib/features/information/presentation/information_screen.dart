@@ -1,5 +1,6 @@
 import 'package:bal2de_app/common_wigdets/customButton.dart';
 import 'package:bal2de_app/constants/app_assets/assets_icons.dart';
+import 'package:bal2de_app/constants/app_colors.dart';
 import 'package:bal2de_app/features/information/presentation/widget/description_field.dart';
 import 'package:bal2de_app/features/information/presentation/widget/drop_down_field.dart';
 import 'package:bal2de_app/features/information/presentation/widget/header.dart';
@@ -40,9 +41,9 @@ class _TakeSomeInformationScreenState extends State<TakeSomeInformationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+    backgroundColor:Color(0xFF8BC24C).withOpacity(0.05),
       body: SafeArea(
-        child: SingleChildScrollView(   // <-- make scrollable
+        child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,7 +51,6 @@ class _TakeSomeInformationScreenState extends State<TakeSomeInformationScreen> {
               header(),
               UIHelper.verticalSpace(24.h),
 
-              /// Two fields side by side
               Row(
                 children: [
                   Expanded(

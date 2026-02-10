@@ -19,7 +19,7 @@ class CameraScreen extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              AssetsImages.onbodaring1, // temporary image
+              AssetsImages.onbodaring1,
               fit: BoxFit.cover,
             ),
           ),
@@ -59,11 +59,11 @@ class CameraScreen extends StatelessWidget {
         showCleanConfirmDialog(
           context,
           onYes: () {
-            Navigator.pop(context); // dialog close
-            Navigator.pop(context); // camera screen close
+            Navigator.pop(context);
+            Navigator.pop(context);
           },
           onNo: () {
-            Navigator.pop(context); // শুধু dialog close
+            Navigator.pop(context);
           },
         );
       },
@@ -131,13 +131,13 @@ class CameraScreen extends StatelessWidget {
         shape: BoxShape.circle,
         gradient: LinearGradient(
           colors: [
-            AppColors.c8E0CF5,
-            AppColors.cDDECFF,
+            AppColors.c8BC24C,
+            AppColors.c8BC24C,
           ],
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.c8E0CF5.withOpacity(0.9),
+            color: AppColors.c8BC24C.withOpacity(0.9),
             blurRadius: 30,
             spreadRadius: 4,
           ),
@@ -147,7 +147,7 @@ class CameraScreen extends StatelessWidget {
         child: Text(
           'Curate',
           style: TextFontStyle.textStyle11Roboto4000cFF8717.copyWith(
-            color: Colors.white,
+            color: Colors.black,
           ),
         ),
       ),

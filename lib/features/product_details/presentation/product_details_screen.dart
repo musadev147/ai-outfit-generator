@@ -1,7 +1,6 @@
 import 'package:bal2de_app/constants/app_assets/assets_icons.dart';
 import 'package:bal2de_app/constants/app_assets/assets_image.dart';
 import 'package:bal2de_app/helpers/ui_helpers.dart';
-import 'package:bal2de_app/onbodaring/presentation/widget/outfit_all.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -107,7 +106,7 @@ class ProductDetailsScreen extends StatelessWidget {
                 child: Container(
                   padding: EdgeInsets.all(16.w),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.10),
+                      color:Color(0xFF8BC24C).withOpacity(0.09),
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: RichText(

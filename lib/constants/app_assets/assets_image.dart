@@ -30,4 +30,7 @@ class AssetsImages {
   static String amazonImage = 'assets/images/amazon.png';
   static String ebayImage = 'assets/images/ebay.png';
   static String etsyImage = 'assets/images/etsy.png';
+  static String homeBackImage = 'assets/images/homeBack.jpg';
+  static String logInImage = 'assets/images/loginback.jpg';
+  static String selfyImage = 'assets/images/selfy.jpg';
 }

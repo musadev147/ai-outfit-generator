@@ -18,7 +18,7 @@ class HomeBackground extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              AssetsImages.HomeScreenImage,
+              AssetsImages.homeBackImage,
               fit: BoxFit.cover,
             ),
           ),

@@ -132,7 +132,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     .textStyle11Roboto4000cFF8717
                                     .copyWith(
                                   fontSize: 14.sp,
-                                  color: AppColors.c8E0CF5,
+                                  color: AppColors.c8BC24C,
                                 ),
                               ),
                             ),
@@ -166,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 style: TextFontStyle
                                     .textStyle10Urbanist4000c000000
                                     .copyWith(
-                                  color: AppColors.c8E0CF5,
+                                  color: AppColors.c8BC24C,
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w500,
                                 ),

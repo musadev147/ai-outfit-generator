@@ -26,50 +26,34 @@ class customButton extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: Colors.white, width: 1),
+          border: Border.all(color: Colors.white.withOpacity(0.6), width: 1),
           gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFB84DFF),
-              Color(0xFF8A00E5),
+              Color(0xFFA6E56A), // top glow green
+              Color(0xFF78C93C), // bottom deep green
             ],
           ),
           boxShadow: const [
+            // outer neon glow
             BoxShadow(
-              color: Color(0xFFFFFFFF),
-              spreadRadius: 1,
+              color: Color(0x668BEA4F),
+              blurRadius: 25,
+              spreadRadius: 6,
             ),
+            // soft inner shadow
             BoxShadow(
-              color: Color(0xFFF3E9F8),
-              spreadRadius: 1,
-            ),
-            BoxShadow(
-              color: Color(0x279400E5),
-              blurRadius: 4.85,
-              offset: Offset(0, 3.71),
-            ),
-            BoxShadow(
-              color: Color(0x389400E5),
-              blurRadius: 13.4,
-              offset: Offset(0, 10.27),
-            ),
-            BoxShadow(
-              color: Color(0x2F9400E5),
-              blurRadius: 32.26,
-              offset: Offset(0, 24.72),
-            ),
-            BoxShadow(
-              color: Color(0x569400E5),
-              blurRadius: 107,
-              offset: Offset(0, 42),
+              color: Color(0x338BEA4F),
+              blurRadius: 40,
+              spreadRadius: 12,
             ),
           ],
         ),
         child: Text(
           text,
           style: TextStyle(
-            color: Colors.white,
+            color: Colors.black,
             fontSize: 18.sp,
             fontFamily: 'Urbanist',
             fontWeight: FontWeight.w500,

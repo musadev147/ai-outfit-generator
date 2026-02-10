@@ -78,13 +78,13 @@ Future<void> showCleanConfirmDialog(
                           borderRadius: BorderRadius.circular(16.r),
                           gradient: LinearGradient(
                             colors: [
-                              AppColors.c8E0CF5,
-                              AppColors.cDDECFF,
+                              AppColors.c8BC24C,
+                              AppColors.c8BC24C,
                             ],
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.c8E0CF5.withOpacity(0.8),
+                              color: AppColors.c8BC24C.withOpacity(0.4),
                               blurRadius: 20,
                               spreadRadius: 2,
                             ),
