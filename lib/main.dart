@@ -1,5 +1,6 @@
 import 'package:auto_animated/auto_animated.dart';
 import 'package:bal2de_app/onbodaring/presentation/onbodaring_screen.dart';
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -14,10 +15,14 @@ import 'networks/dio/dio.dart';
 import 'constants/custom_theme.dart';
 import 'helpers/register_provider.dart';
 
+
+late List<CameraDescription> cameras;
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await GetStorage.init();
+  cameras = await availableCameras();
+
   diSetup();
   initiInternetChecker();
   DioSingleton.instance.create();

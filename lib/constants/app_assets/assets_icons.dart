@@ -54,6 +54,13 @@ class AssetsIcons {
   static String closeIcons = 'assets/icons/close.png';
   static String cameraIcons = 'assets/icons/camera.png';
 
+  static String fileIcons = 'assets/icons/file.png';
+  static String messageIcons = 'assets/icons/message.png';
+  static String payementIcons = 'assets/icons/payement.png';
+  static String voiceIcons = 'assets/icons/voice.png';
+  static String wishlistIcons = 'assets/icons/wishlist.png';
+  static String loveIcons = 'assets/icons/love.png';
+
 
 
 }

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:bal2de_app/constants/app_assets/assets_icons.dart';
 import 'package:bal2de_app/constants/app_assets/assets_image.dart';
 import 'package:bal2de_app/constants/app_colors.dart';
+import 'package:bal2de_app/features/ai/presentation/ai_screen.dart';
 import 'package:bal2de_app/features/home/presentation/camera_screen.dart';
 import 'package:bal2de_app/features/home/presentation/home_screen.dart';
 import 'package:bal2de_app/features/product_details/presentation/product_details_screen.dart';
@@ -23,11 +24,15 @@ class OutfitPreviewScreen extends StatefulWidget {
 class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
   String selectedOutfit = 'assets/outfits/denim1.png';
   final List<String> outfitImages = [
-    'assets/outfits/denim1.png',
-    'assets/outfits/denim2.png',
-    'assets/outfits/denim3.png',
-    'assets/outfits/denim4.png',
-    'assets/outfits/denim5.png',
+    AssetsImages.dressimage3,
+    AssetsImages.dressimage3,
+    AssetsImages.dressimage3,
+    AssetsImages.dressimage3,
+   AssetsImages.dressimage3,
+    AssetsImages.dressimage3,
+    AssetsImages.dressimage3,
+    AssetsImages.dressimage3,
+
   ];
 
   int selectedIndex = 1;
@@ -39,9 +44,6 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
     'Classic Jeans',
     'Street Denim',
   ];
-
-
-
   final ImagePicker _picker = ImagePicker();
   File? selectedImage;
 
@@ -70,7 +72,6 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
               fit: BoxFit.cover,
             ),
           ),
-
           Positioned(
             top: 50.h,
             left: 16.w,
@@ -90,28 +91,43 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
             child: _circleButton(
               AssetsIcons.cameraIcons,
                     (){
-                Get.to(()=>CameraScreen());
+                Get.to(()=>CustomCameraScreen());
                     }
             ),
           ),
           Positioned(
-            bottom: 200.h,
+            bottom: 300.h,
             right: 16.w,
             child: _outfitLabel(),
           ),
           Positioned(
-            bottom: 58.h,
+            bottom: 100.h,
             left: 0,
             right: 0,
             child: OutfitAll(
+              outfits: outfitImages,
               onChanged: (index) {
                 setState(() {
                   selectedIndex = index;
                 });
               },
             ),
+
           ),
 
+          Positioned(
+            bottom: 30.h,
+            left: 16.w,
+            child: _circleButton(AssetsIcons.messageIcons, () {
+              Get.to(()=>AiScreen());
+            }),
+          ),
+
+          Positioned(
+            bottom: 30.h,
+            right: 16.w,
+            child: _circleButton(AssetsIcons.voiceIcons, () {}),
+          ),
         ],
       ),
     );
@@ -157,14 +173,12 @@ class _OutfitPreviewScreenState extends State<OutfitPreviewScreen> {
           borderRadius: BorderRadius.circular(20.r),
         ),
         child: const Text(
-          'Closet',
+          'Album',
           style: TextStyle(color: Colors.black),
         ),
       ),
     );
   }
-
-
 
   Widget _outfitLabel() {
     return Container(

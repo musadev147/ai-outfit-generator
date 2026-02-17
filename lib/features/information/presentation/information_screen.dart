@@ -21,6 +21,8 @@ class TakeSomeInformationScreen extends StatefulWidget {
 
 class _TakeSomeInformationScreenState extends State<TakeSomeInformationScreen> {
   String? shoeSize;
+  String? Body;
+  String? gender;
   String? eventCategory;
 
   final List<String> eventCategories = [
@@ -51,24 +53,17 @@ class _TakeSomeInformationScreenState extends State<TakeSomeInformationScreen> {
               header(),
               UIHelper.verticalSpace(24.h),
 
-              Row(
-                children: [
-                  Expanded(
-                    child: inputField(
-                      hint: 'Nom',
-                      keyboardType: TextInputType.number,
-                    ),
-                  ),
-                  UIHelper.horizontalSpace(12.w),
-                  Expanded(
-                    child: inputField(
-                      hint: 'Prénom',
-                      keyboardType: TextInputType.number,
-                    ),
-                  ),
-                ],
+              dropdownField(
+                hint: 'Gender',
+                items: ['Male','Female','Other'],
+                value: gender,
+                onChanged: (v) {
+                  setState(() {
+                    gender = v;
+                  });
+                },
+                context: context,
               ),
-              UIHelper.verticalSpace(12.h),
               inputField(
                 hint: 'Weight',
                 icon: AssetsIcons.calenderIcons,
@@ -81,6 +76,20 @@ class _TakeSomeInformationScreenState extends State<TakeSomeInformationScreen> {
                 keyboardType: TextInputType.number,
               ),
               UIHelper.verticalSpace(12.h),
+
+              dropdownField(
+                hint: 'Body Type',
+                items: ['Slim', 'Lean', 'Average', 'Athletic / Fit','Curvy','Plus size'],
+                value: Body,
+                onChanged: (v) {
+                  setState(() {
+                    Body = v;
+                  });
+                },
+                context: context,
+              ),
+
+              UIHelper.verticalSpace(12.h),
               dropdownField(
                 hint: 'Shoe size',
                 items: ['38', '39', '40', '41', '42'],
@@ -92,6 +101,7 @@ class _TakeSomeInformationScreenState extends State<TakeSomeInformationScreen> {
                 },
                 context: context,
               ),
+
               UIHelper.verticalSpace(12.h),
               dropdownField(
                 hint: 'Event Categories',

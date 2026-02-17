@@ -1,3 +1,4 @@
+import 'package:bal2de_app/features/information/presentation/information_screen.dart';
 import 'package:bal2de_app/features/product_details/presentation/product_details_screen.dart';
 import 'package:bal2de_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
@@ -70,7 +71,7 @@ Future<void> showCleanConfirmDialog(
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
-                        Get.to(()=>ProductDetailsScreen());
+                        Get.to(()=>TakeSomeInformationScreen());
                       },
                       child: Container(
                         height: 50.h,

@@ -71,6 +71,7 @@ void _showDropdownPopup({
           child: ListView.separated(
             padding: EdgeInsets.symmetric(vertical: 16.h),
             itemCount: items.length,
+            shrinkWrap: true,
             separatorBuilder: (_, __) =>
                 Divider(color: Colors.white.withOpacity(0.1)),
             itemBuilder: (_, index) {

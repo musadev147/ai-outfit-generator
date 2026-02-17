@@ -1,6 +1,12 @@
+import 'dart:io';
+
+import 'package:bal2de_app/constants/app_assets/assets_icons.dart';
+import 'package:bal2de_app/features/subscription/presentation/subscription_screen.dart';
+import 'package:bal2de_app/features/wishlist/presentation/wishlist_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../common_wigdets/home-background.dart';
 import '../../../constants/app_colors.dart';
 import '../../../constants/text_font_style.dart';
@@ -10,8 +16,32 @@ import 'camera_screen.dart';
 import 'package:get/get.dart';
 
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+
+
+  File? selectedImage;
+
+  Future<void> pickImageFromGallery() async {
+    final ImagePicker picker = ImagePicker();
+
+    final XFile? image = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
+
+    if (image != null) {
+      setState(() {
+        selectedImage = File(image.path);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,50 +50,70 @@ class HomeScreen extends StatelessWidget {
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.w),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text("Dress Smarter. Look Better. Every Time.",
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Effortless Elegance. Refined Style. Every Time.",
                   textAlign: TextAlign.center,
                   style: TextFontStyle.textStyle18PoppinsW500.copyWith(
-                  fontSize: 26.sp,
+                    fontSize: 26.sp,
                     color: AppColors.cFFFFFF,
                   ),
-                  ),
-                  UIHelper.verticalSpace(32.h,),
-                Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        _homeCard(
-                          icon: Icons.camera_alt_outlined,
-                          isActive: true,
-                          onTap: () {
-                            Get.to(()=>CameraScreen());
-                          },
-                        ),
-                        UIHelper.horizontalSpace(20.w),
-                        _homeCard(
-                          icon: Icons.insert_drive_file_outlined,
-                          isActive: false,
-                          onTap: () {
-                            Get.to(()=>TakeSomeInformationScreen());
-                          },
-                        ),
-                      ],
-                  ),
-                ],
-              ),
+                ),
+
+                UIHelper.verticalSpace(40.h),
+                GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  mainAxisSpacing: 20.h,
+                  crossAxisSpacing: 20.w,
+                  childAspectRatio: 1,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+
+                    _homeCard(
+                      icon: AssetsIcons.cameraIcons,
+                      isActive: true,
+                      onTap: () {
+                        Get.to(() => CustomCameraScreen());
+                      },
+                    ),
+
+                    _homeCard(
+                      icon: AssetsIcons.fileIcons,
+                      onTap: () async {
+                        await pickImageFromGallery();
+                      },
+                      isActive: false,
+                    ),
+
+                    _homeCard(
+                      icon: AssetsIcons.payementIcons,
+                      onTap: () {
+                        Get.to(() => SubscriptionScreen());
+                      },
+                      isActive: false,
+                    ),
+                    _homeCard(
+                      icon: AssetsIcons.wishlistIcons,
+                      onTap: () {
+                        Get.to(()=>WishlistScreen());
+                      }, isActive: false,
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         ),
       ),
     );
   }
+}
 
   Widget _homeCard({
-    required IconData icon,
+    required String icon,
     required bool isActive,
     VoidCallback? onTap,
   }) {
@@ -96,13 +146,13 @@ class HomeScreen extends StatelessWidget {
               : [],
         ),
         child: Center(
-          child: Icon(
+          child: Image.asset(
             icon,
-            size: 36.sp,
+            height: 88.sp,
             color: AppColors.cFFFFFF,
           ),
         ),
       ),
     );
   }
-}
+
