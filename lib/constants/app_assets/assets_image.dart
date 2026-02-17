@@ -33,4 +33,5 @@ class AssetsImages {
   static String homeBackImage = 'assets/images/homeBack.jpg';
   static String logInImage = 'assets/images/loginback.jpg';
   static String selfyImage = 'assets/images/selfy.jpg';
+  static String aiImage = 'assets/images/ai image.png';
 }

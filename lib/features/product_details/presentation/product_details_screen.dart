@@ -13,7 +13,7 @@ class ProductDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Color(0xFF0C1600),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.only(bottom: 20.h),
@@ -38,7 +38,9 @@ class ProductDetailsScreen extends StatelessWidget {
                       ),
                     ),
                     UIHelper.horizontalSpace(40.w),
+                    _iconButton(AssetsIcons.loveIcons),
                   ],
+
                 ),
               ),
 
